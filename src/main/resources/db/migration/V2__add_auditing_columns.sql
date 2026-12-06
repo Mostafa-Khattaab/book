@@ -1,0 +1,11 @@
+ALTER TABLE authors
+    ADD COLUMN created_date DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    ADD COLUMN last_modified_date DATETIME(6) NULL,
+    ADD COLUMN created_by VARCHAR(255) NOT NULL DEFAULT 'System',
+    ADD COLUMN last_modified_by VARCHAR(255) NULL;
+
+ALTER TABLE books
+    ADD COLUMN created_date DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    ADD COLUMN last_modified_date DATETIME(6) NULL,
+    ADD COLUMN created_by VARCHAR(255) NOT NULL DEFAULT 'System',
+    ADD COLUMN last_modified_by VARCHAR(255) NULL;
