@@ -52,12 +52,10 @@ public class AuthorService extends BaseService<Author, Long> {
 
     @Override
     @LogExecutionTime(thresholdMs = 50)
-    @Cacheable(value = "authors", key = "#email")
     public List<Author> findAll() {
         return super.findAll();
     }
 
-    @Cacheable(value = "authors", key = "#email")
     public Page<Author> findByAutherSpec(AuthorSearchDto search) {
         Pageable pageable = PageRequest.of(search.getPage(), search.getSize(), Sort.by("id").descending());
         return authorRepo.findAll(AutherSpec.filterBy(search), pageable);
